@@ -1,0 +1,83 @@
+{
+  "name": "capacitor-android-resume-preview",
+  "version": "1.0.0",
+  "description": "Eliminate Android WebView white/blank screen flashes when resuming a Capacitor app from the background.",
+  "keywords": [
+    "android",
+    "blank-screen",
+    "capacitor",
+    "capacitor-plugin",
+    "flash",
+    "resume",
+    "snapshot",
+    "webview",
+    "white-screen"
+  ],
+  "homepage": "https://github.com/lovetingyuan/capacitor-android-resume-preview#readme",
+  "bugs": {
+    "url": "https://github.com/lovetingyuan/capacitor-android-resume-preview/issues"
+  },
+  "license": "MIT",
+  "author": "tingyuan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovetingyuan/capacitor-android-resume-preview.git"
+  },
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "android/proguard-rules.pro",
+    "dist/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/plugin.cjs.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc && node -e \"require('node:fs').writeFileSync('dist/esm/package.json', JSON.stringify({ type: 'module' }, null, 2) + '\\n')\" && rollup -c rollup.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src tests",
+    "lint:fix": "oxlint --fix --deny-warnings src tests",
+    "format": "oxfmt --write src tests rollup.config.mjs package.json tsconfig.json",
+    "test:js": "node --test tests/*.test.mjs",
+    "verify:web": "npm run lint && npm run typecheck && npm run build && npm run test:js",
+    "verify:android": "node scripts/verify-android.mjs",
+    "verify": "npm run verify:web && npm run verify:android",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm run verify:web"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "oxfmt": "^0.78.0",
+    "oxlint": "^1.93.0",
+    "rollup": "^4.53.2",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=8.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  }
+}
